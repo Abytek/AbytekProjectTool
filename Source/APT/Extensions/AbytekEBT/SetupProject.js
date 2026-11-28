@@ -3,7 +3,7 @@ const path = require("path");
 
 AMJS.Import("./Common")
 AMJS.Import("./CMakeConfigure")
-AMJS.Import("./CMakeDefinitions")
+AMJS.Import("./CMakePassthrough")
 AMJS.Import("./Prepare")
 
 
@@ -136,7 +136,8 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
                 Engine = Context.APT.Set("AbytekEBT.Engine", Engine);
             }
 
-            let CMakeDefinitions = Context.APT.GetOrAdd("AbytekEBT.CMakeDefinitions", []);
+            let CMakePassthrough = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Definitions", []);
+            let CMakeCode = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Code", []);
 
             // Generate engine path file
             APT.Extensions.AbytekEBT.GenerateEnginePathFile(Context.APT.Scope);     
@@ -184,25 +185,45 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
             // Apply cmake definitions
             for (const Application of Context.APT.Get("AbytekEBT.Applications"))
             {
-                for (const CMakeDefinition of Application.Get("AbytekEBT.CMakeDefinitions"))
+                for (const CMakeDefinition of Application.Get("AbytekEBT.CMakePassthrough.Definitions"))
                 {
                     Context.APT.Push(
-                        "AbytekEBT.CMakeDefinitions",
+                        "AbytekEBT.CMakePassthrough.Definitions",
                         CMakeDefinition
                     );
                 }
             }
             for (const Package of Context.APT.Get("AbytekEBT.Packages"))
             {
-                for (const CMakeDefinition of Package.Get("AbytekEBT.CMakeDefinitions"))
+                for (const CMakeDefinition of Package.Get("AbytekEBT.CMakePassthrough.Definitions"))
                 {
                     Context.APT.Push(
-                        "AbytekEBT.CMakeDefinitions",
+                        "AbytekEBT.CMakePassthrough.Definitions",
                         CMakeDefinition
                     );
                 }
             }
-            APT.Extensions.AbytekEBT.ApplyCMakeDefinitions(Context.APT.Scope);
+            for (const Application of Context.APT.Get("AbytekEBT.Applications"))
+            {
+                for (const CMakeCodeItem of Application.Get("AbytekEBT.CMakePassthrough.Code"))
+                {
+                    Context.APT.Push(
+                        "AbytekEBT.CMakePassthrough.Code",
+                        CMakeCodeItem
+                    );
+                }
+            }
+            for (const Package of Context.APT.Get("AbytekEBT.Packages"))
+            {
+                for (const CMakeCodeItem of Package.Get("AbytekEBT.CMakePassthrough.Code"))
+                {
+                    Context.APT.Push(
+                        "AbytekEBT.CMakePassthrough.Code",
+                        CMakeCodeItem
+                    );
+                }
+            }
+            APT.Extensions.AbytekEBT.ApplyCMakePassthrough(Context.APT.Scope);
 
             //
             APT.Extensions.AbytekEBT.GenerateCMakeBuildDirectorySignatureFiles(Context.APT.Scope)

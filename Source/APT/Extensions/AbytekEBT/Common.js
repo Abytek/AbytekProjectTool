@@ -541,8 +541,8 @@ const Ajv = require("ajv");
             include(Abytek/Utilities/ReadKeyValueFile)
             include(Abytek/Utilities/TryFinalizeProject)
 
-            Abytek_SetGlobal(ABYTEK_PROJECT_CMAKE_DEFINITIONS_FILE "\${ABYTEK_PROJECT_DIR}/Build/CMakeDefinitions-\${ABYTEK_EBT_PROJECT_SIGNATURE}.txt")
-            Abytek_ReadKeyValueFile(\${ABYTEK_PROJECT_CMAKE_DEFINITIONS_FILE})
+            Abytek_SetGlobal(ABYTEK_PROJECT_CMAKE_PASSTHROUGH_FILE "\${ABYTEK_PROJECT_DIR}/Build/CMakePassthrough-\${ABYTEK_EBT_PROJECT_SIGNATURE}.txt")
+            include("\${ABYTEK_PROJECT_CMAKE_PASSTHROUGH_FILE}")
 
             add_subdirectory("\${ABYTEK_ENGINE_DIR}" "\${ABYTEK_ENGINE_BUILD_DIR}")
 

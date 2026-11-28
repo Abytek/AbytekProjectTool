@@ -63,7 +63,8 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
                         Context.APT.Scope
                     );
 
-                    let CMakeDefinitions = Context.APT.GetOrAdd("AbytekEBT.CMakeDefinitions", []);     
+                    let CMakePassthrough = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Definitions", []);   
+                    let CMakeCode = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Code", []);  
                                 
                     // Import modules
                     APT.Extensions.AbytekEBT.ImportModules(Context.APT.Scope, path.join(Context.APT.Scope.EntryDirectory, "Modules"));
