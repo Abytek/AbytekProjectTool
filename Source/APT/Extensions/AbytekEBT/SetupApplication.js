@@ -55,11 +55,25 @@ APT.Extensions.AbytekEBT.SetupApplication = function(Context, Options)
     );
 
     Context.APT.On(
+        "PreImport",
+        function()
+        {
+            Context.APT.Set("AbytekEBT.Options", Options);
+            
+            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
+
+            const CookPipeline = Context.APT.GetOrAdd("AbytekEBT.CookPipeline", APT.Extensions.AbytekEBT.DEFAULT_COOK_PIPELINE);
+            const IncludeHeaders = Context.APT.GetOrAdd("AbytekEBT.IncludeHeaders", []);
+            const ApplicationClass = Context.APT.GetOrAdd("AbytekEBT.ApplicationClass", "Abytek::F_Application");
+            const ApplicationModuleClasses = Context.APT.GetOrAdd("AbytekEBT.ApplicationModuleClasses", []);
+        }
+    );
+
+    Context.APT.On(
         "Import",
         function()
         { 
             const Name = Context.APT.GetOrAdd("AbytekEBT.Name", "Appplication");
-            Context.APT.Set("AbytekEBT.Options", Options);
 
             const Project = Context.APT.Set(
                 "AbytekEBT.Project", 
@@ -89,13 +103,6 @@ APT.Extensions.AbytekEBT.SetupApplication = function(Context, Options)
                     Project
                 );
             }
-            
-            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
-
-            const CookPipeline = Context.APT.GetOrAdd("AbytekEBT.CookPipeline", APT.Extensions.AbytekEBT.DEFAULT_COOK_PIPELINE);
-            const IncludeHeaders = Context.APT.GetOrAdd("AbytekEBT.IncludeHeaders", []);
-            const ApplicationClass = Context.APT.GetOrAdd("AbytekEBT.ApplicationClass", "Abytek::F_Application");
-            const ApplicationModuleClasses = Context.APT.GetOrAdd("AbytekEBT.ApplicationModuleClasses", []);
         }
     );
 }

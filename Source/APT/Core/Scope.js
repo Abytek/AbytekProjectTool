@@ -20,15 +20,10 @@ APT.Core.F_Scope = class
 
         this.Events = {
             PrepareSignature: [],
-            Import: []
+            PreImport: [],
+            Import: [],
+            PostImport: []
         };
-    }
-
-    PreImport()
-    {
-    }
-    PostImport()
-    {
     }
 
     ExecuteEvent(EventName, ...Args)

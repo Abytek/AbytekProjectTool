@@ -45,13 +45,22 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
     );
 
     Context.APT.On(
-        "Import",
+        "PreImport",
         function()
         { 
             Context.APT.Set("AbytekEBT.IsPackage", true);
 
-            const Name = Context.APT.GetOrAdd("AbytekEBT.Name", "Package");
             Context.APT.Set("AbytekEBT.Options", Options);
+
+            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
+        }
+    );
+
+    Context.APT.On(
+        "Import",
+        function()
+        { 
+            const Name = Context.APT.GetOrAdd("AbytekEBT.Name", "Package");
 
             Context.APT.Scope.Set(
                 "AbytekEBT.FinalizeImportPackage",
@@ -63,8 +72,6 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
                         "AbytekEBT.Packages",
                         Context.APT.Scope
                     );
-
-                    APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
                                 
                     // Import modules
                     APT.Extensions.AbytekEBT.ImportModules(Context.APT.Scope, path.join(Context.APT.Scope.EntryDirectory, "Modules"));

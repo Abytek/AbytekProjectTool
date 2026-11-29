@@ -421,9 +421,9 @@ APT.Core.F_ScopeManager = class extends APT.Core.A_SystemChild
 
         APT.Log("APT", `Scope was not imported => Import: ${AbsoluteScopeEntryDirectory}`);
 
-        Scope.PreImport();
+        Scope.ExecuteEvent("PreImport");
         Scope.ExecuteEvent("Import");
-        Scope.PostImport();
+        Scope.ExecuteEvent("PostImport");
 
         APT.Log("APT", `Imported scope at: ${AbsoluteScopeEntryDirectory}`);
         return Scope;

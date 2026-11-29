@@ -77,7 +77,7 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
     );
 
     Context.APT.On(
-        "Import",
+        "PreImport",
         function()
         { 
             let GlobalContext = Context.AMJS.GetGlobalContext();
@@ -93,8 +93,24 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
             );
             const PlatformTags = APT.Common.ParsePlatformTags(ProjectInstance.Platform);
             
-            const Name = Context.APT.GetOrAdd("AbytekEBT.Name", "Project");
             Context.APT.Set("AbytekEBT.Options", Options);
+
+            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
+        }
+    );
+
+    Context.APT.On(
+        "Import",
+        function()
+        { 
+            let GlobalContext = Context.AMJS.GetGlobalContext();
+
+            const IsMainOrTemp = Context.APT.Get("AbytekEBT.IsMainOrTemp");
+
+            const ProjectInstance = Context.APT.Get("AbytekEBT.ProjectInstance");
+            const PlatformTags = APT.Common.ParsePlatformTags(ProjectInstance.Platform);
+            
+            const Name = Context.APT.GetOrAdd("AbytekEBT.Name", "Project");
 
             Context.APT.Set("AbytekEBT.Packages", []);
             Context.APT.Set("AbytekEBT.Applications", []);
@@ -135,8 +151,6 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
                 Engine = APT.Extensions.ScopeLinker.Ensure(Options.EngineLinkQuery, EngineData);
                 Engine = Context.APT.Set("AbytekEBT.Engine", Engine);
             }
-
-            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
 
             // Generate engine path file
             APT.Extensions.AbytekEBT.GenerateEnginePathFile(Context.APT.Scope);     
