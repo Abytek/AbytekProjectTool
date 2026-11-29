@@ -2,6 +2,7 @@
 const path = require("path");
 
 AMJS.Import("./Common")
+AMJS.Import("./CMake")
 
 
 APT.Extensions.AbytekEBT.GetDefaultSetupPackageOptions = function()
@@ -63,8 +64,7 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
                         Context.APT.Scope
                     );
 
-                    let CMakePassthrough = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Definitions", []);   
-                    let CMakeCode = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Code", []);  
+                    APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
                                 
                     // Import modules
                     APT.Extensions.AbytekEBT.ImportModules(Context.APT.Scope, path.join(Context.APT.Scope.EntryDirectory, "Modules"));

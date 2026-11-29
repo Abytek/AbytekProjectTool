@@ -5,7 +5,8 @@ AMJS.Import("../CMake");
 AMJS.Import("./Prepare");
 AMJS.Import("./CMakeConfigure");
 AMJS.Import("./CMakeBuild");
-AMJS.Import("./CMakePassthrough");
+AMJS.Import("./CMake");
+AMJS.Import("./CUDA");
 
 AMJS.Import("./SetupProject");
 AMJS.Import("./SetupApplication");

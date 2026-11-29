@@ -203,7 +203,7 @@ APT.Extensions.AbytekEBT.PrepareAndroid = function(Scope)
 
             let Arguments = [
                 GradlewCommand,
-                `-PABYTEK_PROJECT_DIR="${APT.Common.ToCLIArgument(Scope.EntryDirectory)}"`,
+                `-PABYTEK_PROJECT_DIR=${APT.Common.ToCLIArgument(Scope.EntryDirectory)}`,
                 `-PABYTEK_EBT_ENVIRONMENT="${ProjectInstance.Environment}"`,
                 `-PABYTEK_EBT_PROCESSOR_ARCHS="${ProjectInstance.ProcessorArchs.join(";")}"`,
                 `-PABYTEK_EBT_CMAKE_CONFIG="${ProjectInstance.CMakeConfig}"`,

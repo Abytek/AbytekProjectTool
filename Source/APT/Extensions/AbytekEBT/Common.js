@@ -541,7 +541,7 @@ const Ajv = require("ajv");
             include(Abytek/Utilities/ReadKeyValueFile)
             include(Abytek/Utilities/TryFinalizeProject)
 
-            Abytek_SetGlobal(ABYTEK_PROJECT_CMAKE_PASSTHROUGH_FILE "\${ABYTEK_PROJECT_DIR}/Build/CMakePassthrough-\${ABYTEK_EBT_PROJECT_SIGNATURE}.txt")
+            Abytek_SetGlobal(ABYTEK_PROJECT_CMAKE_PASSTHROUGH_FILE "\${ABYTEK_PROJECT_DIR}/Build/CMake-\${ABYTEK_EBT_PROJECT_SIGNATURE}.txt")
             include("\${ABYTEK_PROJECT_CMAKE_PASSTHROUGH_FILE}")
 
             add_subdirectory("\${ABYTEK_ENGINE_DIR}" "\${ABYTEK_ENGINE_BUILD_DIR}")
@@ -643,8 +643,8 @@ const Ajv = require("ajv");
 
         // The most important
         Result.push(`-DABYTEK_EBT_EXTERNAL_MODE=OFF`);
-        Result.push(`-DABYTEK_ENGINE_DIR="${APT.Common.ToCLIArgument(EngineEntryDirectory)}"`);
-        Result.push(`-DABYTEK_PROJECT_DIR="${APT.Common.ToCLIArgument(EntryDirectory)}"`);
+        Result.push(`-DABYTEK_ENGINE_DIR=${APT.Common.ToCLIArgument(EngineEntryDirectory)}`);
+        Result.push(`-DABYTEK_PROJECT_DIR=${APT.Common.ToCLIArgument(EntryDirectory)}`);
         Result.push(`-DABYTEK_EBT_ENVIRONMENT="${CMakeInstance.Environment}"`);
         Result.push(`-DABYTEK_EBT_PLATFORM="${CMakeInstance.Platform}"`);
         Result.push(`-DABYTEK_EBT_CMAKE_GENERATOR="${CMakeInstance.CMakeGenerator}"`);
@@ -657,8 +657,8 @@ const Ajv = require("ajv");
         Result.push(`-DABYTEK_EBT_CMAKE_SIGNATURE="${CMakeSignature}"`);
 
         //
-        Result.push(`-DABYTEK_ENGINE_BUILD_DIR="${APT.Common.ToCLIArgument(EngineCMakeBuildDirectoryConfig.Directory)}"`);
-        Result.push(`-DABYTEK_PROJECT_BUILD_DIR="${APT.Common.ToCLIArgument(ScopeCMakeBuildDirectoryConfig.Directory)}"`);
+        Result.push(`-DABYTEK_ENGINE_BUILD_DIR=${APT.Common.ToCLIArgument(EngineCMakeBuildDirectoryConfig.Directory)}`);
+        Result.push(`-DABYTEK_PROJECT_BUILD_DIR=${APT.Common.ToCLIArgument(ScopeCMakeBuildDirectoryConfig.Directory)}`);
         return Result;
     }
     APT.Extensions.AbytekEBT.CalculateCMakeConfigureExtraEnv = function(

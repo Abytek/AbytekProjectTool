@@ -1,5 +1,6 @@
 
 AMJS.Import("./Common")
+AMJS.Import("./CMake")
 
 
 APT.Extensions.AbytekEBT.GetDefaultSetupApplicationOptions = function()
@@ -89,8 +90,7 @@ APT.Extensions.AbytekEBT.SetupApplication = function(Context, Options)
                 );
             }
             
-            let CMakePassthrough = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Definitions", []);
-            let CMakeCode = Context.APT.GetOrAdd("AbytekEBT.CMakePassthrough.Code", []);
+            APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
 
             const CookPipeline = Context.APT.GetOrAdd("AbytekEBT.CookPipeline", APT.Extensions.AbytekEBT.DEFAULT_COOK_PIPELINE);
             const IncludeHeaders = Context.APT.GetOrAdd("AbytekEBT.IncludeHeaders", []);

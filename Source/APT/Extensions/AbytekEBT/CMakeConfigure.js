@@ -28,16 +28,22 @@ APT.Extensions.AbytekEBT.CMakeConfigure = function(Scope, CMakeInstance)
         )
     };
 
+    let CMakeOptions = {
+        Generator: CMakeInstance.CMakeGenerator,
+        Config: CMakeInstance.CMakeConfig,
+        ProcessorArch: CMakeInstance.ProcessorArch,
+        ExtraArguments: CMakeConfigureExtraArguments,
+        ExtraEnv: CMakeConfigureExtraEnv,
+    };
+    for (const SetupConfigure of Scope.Data.Get("AbytekEBT.CMake.SetupConfigure"))
+    {
+        SetupConfigure(Scope, CMakeInstance, CMakeBuildDirectory, CMakeOptions);
+    }
+
     APT.Extensions.CMake.Configure(
         Scope.EntryDirectory,
         CMakeBuildDirectory,
-        {
-            Generator: CMakeInstance.CMakeGenerator,
-            Config: CMakeInstance.CMakeConfig,
-            ProcessorArch: CMakeInstance.ProcessorArch,
-            ExtraArguments: CMakeConfigureExtraArguments,
-            ExtraEnv: CMakeConfigureExtraEnv,
-        }
+        CMakeOptions
     );
     APT.Log("APT", `Configurated project: ${Scope.EntryDirectory}`);
 }
