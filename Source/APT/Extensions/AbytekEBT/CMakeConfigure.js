@@ -37,7 +37,7 @@ APT.Extensions.AbytekEBT.CMakeConfigure = function(Scope, CMakeInstance)
     };
     for (const SetupConfigure of Scope.Data.Get("AbytekEBT.CMake.LowLevelConfigure"))
     {
-        SetupConfigure(Scope, CMakeInstance, CMakeBuildDirectory, CMakeOptions);
+        SetupConfigure(CMakeInstance, CMakeBuildDirectory, CMakeOptions);
     }
 
     APT.Extensions.CMake.Configure(

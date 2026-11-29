@@ -43,7 +43,7 @@ APT.Extensions.AbytekEBT.InitCMake = function(Scope)
     Scope.Data.GetOrAdd("AbytekEBT.CMake.Code", []);
 
     // Low-level setup cmake configure options
-    // Element type: (Scope, CMakeInstance, CMakeBuildDirectory, ref Options) => void;
+    // Element type: (CMakeInstance, CMakeBuildDirectory, ref Options) => void;
     Scope.Data.GetOrAdd("AbytekEBT.CMake.LowLevelConfigure", []); 
 }
 APT.Extensions.AbytekEBT.ApplyCMake = function(Scope)
