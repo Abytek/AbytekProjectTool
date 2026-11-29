@@ -18,11 +18,33 @@ APT.Extensions.AbytekEBT.CalculateCMakeFile = function(EntryDirectory, ProjectIn
 }
 APT.Extensions.AbytekEBT.InitCMake = function(Scope)
 {
+    const ProjectInstance = Scope.Data.Get("AbytekEBT.ProjectInstance");
+    let PlatformTags = APT.Common.ParsePlatformTags(ProjectInstance.Platform);
+
+    let SupportsLowLevelConfigure = false;
+    if (PlatformTags.includes(APT.Common.E_PlatformTag.WINDOWS))
+    {
+        SupportsLowLevelConfigure = true;
+    }
+    else if (PlatformTags.includes(APT.Common.E_PlatformTag.ANDROID))
+    {
+        SupportsLowLevelConfigure = false;
+    }
+    else 
+    {
+        throw new Error(`Not supported platform: ${ProjectInstance.Platform}`);
+    }
+    Scope.Data.Set(
+        "AbytekEBT.CMake.SupportsLowLevelConfigure",
+        SupportsLowLevelConfigure
+    );
+
     Scope.Data.GetOrAdd("AbytekEBT.CMake.Definitions", []);
     Scope.Data.GetOrAdd("AbytekEBT.CMake.Code", []);
 
+    // Low-level setup cmake configure options
     // Element type: (Scope, CMakeInstance, CMakeBuildDirectory, ref Options) => void;
-    Scope.Data.GetOrAdd("AbytekEBT.CMake.SetupConfigure", []); 
+    Scope.Data.GetOrAdd("AbytekEBT.CMake.LowLevelConfigure", []); 
 }
 APT.Extensions.AbytekEBT.ApplyCMake = function(Scope)
 {

@@ -87,7 +87,7 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
             const IsMainOrTemp = Context.APT.GetOrAdd("AbytekEBT.IsMainOrTemp", Context.APT.Scope.IsMain);
 
             const ProjectInstanceParams = Context.APT.Get("AbytekEBT.ProjectInstanceParams");
-            const ProjectInstance = Context.APT.Set(
+            const ProjectInstance = Context.APT.SetPublic(
                 "AbytekEBT.ProjectInstance",
                 new APT.Extensions.AbytekEBT.F_ProjectInstance(ProjectInstanceParams)
             );
@@ -198,10 +198,10 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
                         CMakeCodeItem
                     );
                 }
-                for (const SetupConfigureItem of Application.Get("AbytekEBT.CMake.SetupConfigure"))
+                for (const SetupConfigureItem of Application.Get("AbytekEBT.CMake.LowLevelConfigure"))
                 {
                     Context.APT.Push(
-                        "AbytekEBT.CMake.SetupConfigure",
+                        "AbytekEBT.CMake.LowLevelConfigure",
                         SetupConfigureItem
                     );
                 }
@@ -222,10 +222,10 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
                         CMakeCodeItem
                     );
                 }
-                for (const SetupConfigureItem of Package.Get("AbytekEBT.CMake.SetupConfigure"))
+                for (const SetupConfigureItem of Package.Get("AbytekEBT.CMake.LowLevelConfigure"))
                 {
                     Context.APT.Push(
-                        "AbytekEBT.CMake.SetupConfigure",
+                        "AbytekEBT.CMake.LowLevelConfigure",
                         SetupConfigureItem
                     );
                 }
