@@ -41,6 +41,7 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
         "PrepareSignature",
         function()
         {
+            APT.Extensions.AbytekEBT.PrepareSignature(Context.APT.Scope);
         }
     );
 
@@ -49,9 +50,10 @@ APT.Extensions.AbytekEBT.SetupPackage = function(Context, Options)
         function()
         { 
             Context.APT.Set("AbytekEBT.IsPackage", true);
-
             Context.APT.Set("AbytekEBT.Options", Options);
 
+            APT.Extensions.AbytekEBT.PrepareProjectInstance(Context.APT.Scope);
+            
             APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
         }
     );

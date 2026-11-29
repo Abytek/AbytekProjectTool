@@ -51,6 +51,7 @@ APT.Extensions.AbytekEBT.SetupApplication = function(Context, Options)
         "PrepareSignature",
         function()
         {
+            APT.Extensions.AbytekEBT.PrepareSignature(Context.APT.Scope);
         }
     );
 
@@ -58,8 +59,11 @@ APT.Extensions.AbytekEBT.SetupApplication = function(Context, Options)
         "PreImport",
         function()
         {
+            Context.APT.Set("AbytekEBT.IsApplication", true);
             Context.APT.Set("AbytekEBT.Options", Options);
             
+            APT.Extensions.AbytekEBT.PrepareProjectInstance(Context.APT.Scope);
+
             APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
 
             const CookPipeline = Context.APT.GetOrAdd("AbytekEBT.CookPipeline", APT.Extensions.AbytekEBT.DEFAULT_COOK_PIPELINE);

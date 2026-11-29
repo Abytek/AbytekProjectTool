@@ -373,6 +373,51 @@ const Ajv = require("ajv");
 }
 
 
+// Prepare signature
+APT.Extensions.AbytekEBT.PrepareSignature = function(Scope)
+{
+    let Platform = Scope.GetOrAdd(
+        "AbytekEBT.Platform", 
+        APT.Common.GetHostPlatform()
+    );
+    let PlatformTags = APT.Common.ParsePlatformTags(Platform);
+    let Environment = Scope.GetOrAdd(
+        "AbytekEBT.Environment", 
+        APT.Extensions.AbytekEBT.GetDefaultEnvironmentForPlatformTags(PlatformTags)
+    );
+    let CMakeGenerator = Scope.GetOrAdd(
+        "AbytekEBT.CMakeGenerator", 
+        APT.Extensions.CMake.GetDefaultGeneratorForPlatformTags(PlatformTags)
+    );
+    let CMakeConfig = Scope.GetOrAdd(
+        "AbytekEBT.CMakeConfig", 
+        APT.Extensions.CMake.GetDefaultConfig()
+    );
+    let ProcessorArchs = Scope.GetOrAdd(
+        "AbytekEBT.ProcessorArchs", 
+        APT.Extensions.AbytekEBT.GetDefaultProcessorArchsForPlatformTags(PlatformTags)
+    );
+
+    let ProjectInstanceParams = Scope.TransferSignature(
+        "AbytekEBT.ProjectInstanceParams", 
+        APT.Extensions.AbytekEBT.FinalizeProjectInstanceParams({
+            Environment,
+            Platform,
+            CMakeGenerator,
+            CMakeConfig,
+            ProcessorArchs
+        })
+    );
+}
+APT.Extensions.AbytekEBT.PrepareProjectInstance = function(Scope)
+{
+    const ProjectInstanceParams = Scope.Get("AbytekEBT.ProjectInstanceParams");
+    const ProjectInstance = Scope.SetPublic(
+        "AbytekEBT.ProjectInstance",
+        new APT.Extensions.AbytekEBT.F_ProjectInstance(ProjectInstanceParams)
+    );
+}
+
 // Build Directory
 {
     APT.Extensions.AbytekEBT.CalculateBuildDirectory = function(EntryDirectory)

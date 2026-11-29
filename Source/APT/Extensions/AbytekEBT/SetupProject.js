@@ -41,38 +41,7 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
         "PrepareSignature",
         function()
         {
-            let Platform = Context.APT.GetOrAdd(
-                "AbytekEBT.Platform", 
-                APT.Common.GetHostPlatform()
-            );
-            let PlatformTags = APT.Common.ParsePlatformTags(Platform);
-            let Environment = Context.APT.GetOrAdd(
-                "AbytekEBT.Environment", 
-                APT.Extensions.AbytekEBT.GetDefaultEnvironmentForPlatformTags(PlatformTags)
-            );
-            let CMakeGenerator = Context.APT.GetOrAdd(
-                "AbytekEBT.CMakeGenerator", 
-                APT.Extensions.CMake.GetDefaultGeneratorForPlatformTags(PlatformTags)
-            );
-            let CMakeConfig = Context.APT.GetOrAdd(
-                "AbytekEBT.CMakeConfig", 
-                APT.Extensions.CMake.GetDefaultConfig()
-            );
-            let ProcessorArchs = Context.APT.GetOrAdd(
-                "AbytekEBT.ProcessorArchs", 
-                APT.Extensions.AbytekEBT.GetDefaultProcessorArchsForPlatformTags(PlatformTags)
-            );
-
-            let ProjectInstanceParams = Context.APT.TransferSignature(
-                "AbytekEBT.ProjectInstanceParams", 
-                APT.Extensions.AbytekEBT.FinalizeProjectInstanceParams({
-                    Environment,
-                    Platform,
-                    CMakeGenerator,
-                    CMakeConfig,
-                    ProcessorArchs
-                })
-            );
+            APT.Extensions.AbytekEBT.PrepareSignature(Context.APT.Scope);
         }
     );
 
@@ -83,17 +52,11 @@ APT.Extensions.AbytekEBT.SetupProject = function(Context, Options)
             let GlobalContext = Context.AMJS.GetGlobalContext();
 
             Context.APT.Set("AbytekEBT.IsProject", true);
-
-            const IsMainOrTemp = Context.APT.GetOrAdd("AbytekEBT.IsMainOrTemp", Context.APT.Scope.IsMain);
-
-            const ProjectInstanceParams = Context.APT.Get("AbytekEBT.ProjectInstanceParams");
-            const ProjectInstance = Context.APT.SetPublic(
-                "AbytekEBT.ProjectInstance",
-                new APT.Extensions.AbytekEBT.F_ProjectInstance(ProjectInstanceParams)
-            );
-            const PlatformTags = APT.Common.ParsePlatformTags(ProjectInstance.Platform);
-            
             Context.APT.Set("AbytekEBT.Options", Options);
+            
+            Context.APT.GetOrAdd("AbytekEBT.IsMainOrTemp", Context.APT.Scope.IsMain);
+
+            APT.Extensions.AbytekEBT.PrepareProjectInstance(Context.APT.Scope);
 
             APT.Extensions.AbytekEBT.InitCMake(Context.APT.Scope);
         }
