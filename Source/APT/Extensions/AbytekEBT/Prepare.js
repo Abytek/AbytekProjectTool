@@ -66,7 +66,14 @@ APT.Extensions.AbytekEBT.PrepareWindows = function(Scope)
         {
             for (let PrepareApplicationName of PrepareApplicationFilter)
             {
-                APT.Extensions.AbytekEBT.CMakeBuild(Scope, CMakeInstance, `${PrepareApplicationName}.CookedExecutable`);
+                APT.Extensions.AbytekEBT.CMakeBuild(
+                    Scope, 
+                    CMakeInstance, 
+                    APT.Extensions.AbytekEBT.GetApplicationTargetName(
+                        PrepareApplicationName,
+                        ProjectInstance.Environment
+                    )
+                );
             }
         }
     }
@@ -142,7 +149,10 @@ APT.Extensions.AbytekEBT.PrepareAndroid = function(Scope)
                         .map(s => s.charAt(0).toLowerCase() + s.slice(1))
                         .join('.');
                 }
-                const ApplicationLib = PrepareApplicationName + ".CookedExecutable";
+                const ApplicationLib = APT.Extensions.AbytekEBT.GetApplicationTargetName(
+                    PrepareApplicationName,
+                    ProjectInstance.Environment
+                );
                 const ApplicationPackage = "com." + ProcessApplicationPackage(PrepareApplicationName);
                 APT.Common.SmartWriteFile(ApplicationLibTxtFile, ApplicationLib);
                 APT.Common.SmartWriteFile(ApplicationPackageTxtFile, ApplicationPackage);

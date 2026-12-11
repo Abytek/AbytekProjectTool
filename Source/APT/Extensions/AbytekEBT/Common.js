@@ -32,6 +32,18 @@ const Ajv = require("ajv");
         }
         APT.FatalError("APT", `Unknown platform tags: ${PlatformTags}`);
     }
+
+    APT.Extensions.AbytekEBT.GetApplicationTargetName = function(ApplicationName, Environment = null)
+    {
+        if (
+            (Environment == APT.Extensions.AbytekEBT.E_Environment.COOKED)
+            || (Environment == APT.Extensions.AbytekEBT.E_Environment.COOKED_MAX_OPTIMIZED)
+        )
+        {
+            return `${ApplicationName}.CookedExecutable`;
+        }
+        return `${ApplicationName}.DevelopmentExecutable`;
+    }
 }
 
 
